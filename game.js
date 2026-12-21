@@ -756,10 +756,6 @@ if (btnImportRiddles) {
   });
 }
 
-loadAdminData();
-loadProgress();
-loadExtraRiddles();
-checkAdminHash();
 function checkAdminHash() {
   const h = window.location.hash.toLowerCase();
   const full = window.location.href.toLowerCase();
