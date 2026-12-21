@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ពាក្យបណ្តៅ ខ្មែរបុរាណទំនើប</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>ពាក្យបណ្តៅ ខ្មែរបុរាណទំនើប</h1>
+      <div class="header-actions">
+        <button class="btn-secondary" id="btnHome" type="button">ទំព័រដើម</button>
+        <button class="btn-secondary" id="btnLevels" type="button">កម្រិត ១–១០០</button>
+        <button class="btn-secondary" id="btnSound" type="button">សំឡេង៖ បើក</button>
+        <button class="btn-secondary" id="btnAutoVoice" type="button">សំឡេង Auto៖ បិទ</button>
+        <button class="btn-warning" id="btnUnlockAll" type="button">បើកទាំងអស់</button>
+        <button class="btn-danger" id="btnReset" type="button">Reset</button>
+      </div>
+    </header>
+
+    <!-- Start Screen -->
+    <section class="screen active" id="screenStart">
+      <div class="start-card">
+        <h2>លេងដោយរីករាយ</h2>
+        <p>១០០ កម្រិត • កម្រិតនីមួយៗគាំទ្ររហូតដល់ ២០០ ពាក្យ • វិនាទី &amp; Speed Bonus</p>
+        <button class="btn-primary btn-play" id="btnPlay" type="button">PLAY</button>
+      </div>
+    </section>
+
+    <!-- Levels Screen -->
+    <section class="screen" id="screenLevels">
+      <div class="filters" id="filterBar">
+        <button class="filter-btn active" data-tier="all" type="button">ទាំងអស់ (១–១០០)</button>
+        <button class="filter-btn" data-tier="easy" type="button">ងាយស្រួល (១–២០)</button>
+        <button class="filter-btn" data-tier="medium" type="button">មធ្យម (២១–៤០)</button>
+        <button class="filter-btn" data-tier="hard" type="button">ពិបាក (៤១–៦០)</button>
+        <button class="filter-btn" data-tier="very-hard" type="button">ពិបាកខ្លាំង (៦១–៨០)</button>
+        <button class="filter-btn" data-tier="master" type="button">មហាបណ្ឌិត (៨១–១០០)</button>
+      </div>
+      <div class="levels-grid" id="levelsGrid"></div>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section class="screen" id="screenQuiz">
+      <div class="stats-bar">
+        <span class="pill" id="pillLevel">កម្រិត ១</span>
+        <span class="pill" id="pillScore">ពិន្ទុ (0)</span>
+        <span class="pill" id="pillLives">ជីវិត (៥)</span>
+        <span class="pill" id="pillTimer">ពេលវេលា (15s)</span>
+        <span class="pill" id="pillProgress">សំណួរ ១/២០០</span>
+      </div>
+
+      <div class="question-box">
+        <div class="question-label" id="questionLabel">សំណួរទី ១</div>
+        <div class="question-text" id="questionText"></div>
+      </div>
+
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback" id="feedbackBox" aria-live="polite"></div>
+
+      <div class="quiz-footer">
+        <button class="btn-warning" id="btnHint" type="button">ជំនួយ (Hint)</button>
+        <div class="footer-actions">
+          <button class="btn-secondary" id="btnRestartLevel" type="button">ចាប់ផ្តើមកម្រិតឡើងវិញ</button>
+          <button class="btn-primary" id="btnNext" type="button" disabled>សំណួរបន្ទាប់</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Screen (Hidden until #admin, Ctrl+Shift+A, or openAdmin()) -->
+    <section class="screen" id="screenAdmin">
+      <div class="admin-card">
+        <h2>ផ្ទាំងគ្រប់គ្រង (Admin Panel)</h2>
+
+        <div class="admin-grid">
+          <label>
+            វិនាទី/សំណួរ
+            <input id="adminSeconds" type="number" min="5" max="120" value="15" />
+          </label>
+          <label>
+            ពិន្ទុគោល
+            <input id="adminBasePoints" type="number" min="1" max="500" value="10" />
+          </label>
+          <label>
+            ពិន្ទុល្បឿន/វិនាទី
+            <input id="adminBonusPerSec" type="number" min="0" max="50" value="2" />
+          </label>
+          <label>
+            ពិន្ទុល្បឿនអតិបរមា
+            <input id="adminMaxBonus" type="number" min="0" max="500" value="20" />
+          </label>
+          <label>
+            ភាគរយជាប់ (0.1 - 1)
+            <input id="adminPassRatio" type="number" min="0.1" max="1" step="0.05" value="0.6" />
+          </label>
+        </div>
+
+        <div class="admin-actions">
+          <button class="btn-primary" id="btnSaveAdminSettings" type="button">រក្សាទុកការកំណត់</button>
+          <button class="btn-secondary" id="btnExportRiddles" type="button">Export JSON</button>
+          <button class="btn-secondary" id="btnImportRiddles" type="button">Import JSON</button>
+        </div>
+
+        <hr class="admin-divider" />
+
+        <h3>បន្ថែមសំណួរថ្មី</h3>
+        <div class="admin-form">
+          <input id="admQ" type="text" placeholder="សំណួរពាក្យបណ្តៅ..." />
+          <input id="admOpt0" type="text" placeholder="ជម្រើស ក" />
+          <input id="admOpt1" type="text" placeholder="ជម្រើស ខ" />
+          <input id="admOpt2" type="text" placeholder="ជម្រើស គ" />
+          <input id="admOpt3" type="text" placeholder="ជម្រើស ឃ" />
+          <div class="admin-row">
+            <select id="admAns">
+              <option value="0">ចម្លើយ៖ ក</option>
+              <option value="1">ចម្លើយ៖ ខ</option>
+              <option value="2">ចម្លើយ៖ គ</option>
+              <option value="3">ចម្លើយ៖ ឃ</option>
+            </select>
+            <input id="admTag" type="text" placeholder="ក្រុម (ឧ. សត្វ)" />
+            <input id="admHint" type="text" placeholder="ជំនួយ (Hint)" />
+          </div>
+          <button class="btn-primary" id="btnAddRiddle" type="button">បន្ថែមសំណួរ</button>
+        </div>
+
+        <textarea id="adminJsonBox" rows="6" placeholder="JSON សំណួរបន្ថែម..."></textarea>
+
+        <h3>បញ្ជីសំណួរដែល Admin បានថែម (<span id="adminCustomCount">0</span>)</h3>
+        <div id="adminCustomList" class="admin-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
